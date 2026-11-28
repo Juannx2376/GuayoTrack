@@ -2130,10 +2130,6 @@
 		(uuid "a9c091ce-8a33-4103-a895-afbe2898030d")
 	)
 	(no_connect
-		(at 167.64 68.58)
-		(uuid "adf56ea4-81b9-444a-827e-e48900556c8d")
-	)
-	(no_connect
 		(at 93.98 50.8)
 		(uuid "c623a615-5833-4ee3-bed7-9f2f98711561")
 	)
@@ -2341,7 +2337,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 140.97 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -2432,7 +2428,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Button_Switch_SMD:SW_SPDT_PCM12"
 			(at 170.18 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -2758,7 +2754,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 140.462 54.61 90)
 			(hide yes)
 			(show_name no)
@@ -2919,7 +2915,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 150.622 29.21 90)
 			(hide yes)
 			(show_name no)
@@ -3493,7 +3489,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 185.42 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -3575,7 +3571,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 154.6352 53.34 0)
 			(hide yes)
 			(show_name no)
