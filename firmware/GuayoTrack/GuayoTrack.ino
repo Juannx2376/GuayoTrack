@@ -1,7 +1,10 @@
 #include "LSM6DS3.h"
 #include "Wire.h"
+#include <Adafruit_SPIFlash.h>
 
 LSM6DS3 myIMU(I2C_MODE, 0x6A);
+Adafruit_FlashTransport_SPI flashTransport(D7, SPI);
+Adafruit_SPIFlash flash(&flashTransport);
 
 //Constantes
 const float A_LIMITE = 4.0;
@@ -11,6 +14,7 @@ const unsigned long MS_ESPERA = 150;
 //Variables
 int toques = 0;
 unsigned long ultimoToque;
+char pie = '?'; 
 
 void setup() {
     // put your setup code here, to run once:
@@ -30,7 +34,16 @@ void setup() {
     } else {
         Serial.println("Device OK!");
     }
-    
+    if (flash.begin()) {
+        Serial.println("Flash OK.");
+        uint32_t tam_flash = flash.size();
+        Serial.println(tam_flash);
+    } else {
+        Serial.println("Flash error");
+    }
+    // Pie
+    Serial.print("# pie=");
+    Serial.println(pie);
     // CSV
     Serial.println("tiempo_ms,ax,ay,az,gx,gy,gz,toques,a_total,g_total"); // Preparacion para guardar los valores
 }
