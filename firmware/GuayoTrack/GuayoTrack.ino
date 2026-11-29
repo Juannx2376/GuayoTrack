@@ -3,6 +3,15 @@
 
 LSM6DS3 myIMU(I2C_MODE, 0x6A);
 
+//Constantes
+const float A_LIMITE = 4.0;
+const float G_LIMITE = 300.0;
+const unsigned long MS_ESPERA = 150;
+
+//Variables
+int toques = 0;
+unsigned long ultimoToque;
+
 void setup() {
     // put your setup code here, to run once:
     Serial.begin(115200);
@@ -13,6 +22,8 @@ void setup() {
     // Giroscopio
     myIMU.settings.gyroRange = 2000; // 2000 grados por segundo
     myIMU.settings.gyroSampleRate = 416; // 416 Lecturas por segundo
+    // LED
+    pinMode(D0, OUTPUT);
     //Call .begin() to configure the IMUs
     if (myIMU.begin() != 0) {
         Serial.println("Device error");
@@ -21,7 +32,7 @@ void setup() {
     }
     
     // CSV
-    Serial.println("tiempo_ms,ax,ay,az,gx,gy,gz,a_total"); // Preparacion para guardar los valores
+    Serial.println("tiempo_ms,ax,ay,az,gx,gy,gz,toques,a_total,g_total"); // Preparacion para guardar los valores
 }
 
 void loop() {
@@ -36,6 +47,7 @@ void loop() {
 
     // Fuerza total del golpe
     float a_total = sqrt(ax*ax + ay*ay + az*az);
+    float g_total = sqrt(gx*gx + gy*gy + gz*gz);
 
     // Datos en una sola linea
     Serial.print(millis());     Serial.print(",");
@@ -45,7 +57,20 @@ void loop() {
     Serial.print(gx, 4);        Serial.print(",");
     Serial.print(gy, 4);        Serial.print(",");
     Serial.print(gz, 4);        Serial.print(",");
-    Serial.println(a_total, 4);
+    Serial.print(toques);       Serial.print(",");
+    Serial.print(a_total, 4);   Serial.print(",");
+    Serial.println(g_total, 4); 
 
+    // Detector de toques
+    if (a_total > A_LIMITE && g_total > G_LIMITE && millis() - ultimoToque > MS_ESPERA) {
+        toques += 1;
+        ultimoToque = millis();
+        digitalWrite(D0, HIGH);
+    } 
+
+    // LED
+    if (millis() - ultimoToque > 50) {
+        digitalWrite(D0, LOW);
+    }
     delay(2);
 }
