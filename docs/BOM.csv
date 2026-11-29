@@ -1,0 +1,19 @@
+Item,Reference,Qty,Unit price (USD),Subtotal (USD),Supplier,Link,Notes
+Seeed Studio XIAO nRF52840 Sense Plus,U1,2,16.82,33.64,Seeed / Mouser,https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF52840-Sense-Plus-p-6360.html,Hand-soldered by me (castellated pads + through-hole battery pads)
+Shipping US to Colombia,-,1,25.00,25.00,Courier,-,Estimate
+"PCB 2 layers, 5 boards (25 x 33.5 mm, green, 1.6 mm, HASL)",-,1,4.00,4.00,JLCPCB,https://jlcpcb.com,Real quote; Gerbers in hardware/GuayoTrack/production
+"PCB assembly, Economic, 2 boards (parts below included)",-,1,20.70,20.70,JLCPCB,https://jlcpcb.com,Real quote; includes setup and extended-part fee
+W25Q128JVSIQ 16 MB SPI flash (SOIC-8 208 mil),U2,2,included,0.00,JLCPCB (LCSC C97521),https://jlcpcb.com/partdetail/C97521,Assembled by JLCPCB
+PCM12SMTR slide switch,SW1,2,included,0.00,JLCPCB (LCSC C221841),https://jlcpcb.com/partdetail/C221841,Assembled by JLCPCB
+Red LED 0603,D1,2,included,0.00,JLCPCB (LCSC C2286),https://jlcpcb.com/partdetail/C2286,Assembled by JLCPCB
+Resistor 10k 0603,R1,2,included,0.00,JLCPCB (LCSC C25804),https://jlcpcb.com/partdetail/C25804,Assembled by JLCPCB
+Resistor 1k 0603,R2,2,included,0.00,JLCPCB (LCSC C21190),https://jlcpcb.com/partdetail/C21190,Assembled by JLCPCB
+Capacitor 100nF 0603,C1,2,included,0.00,JLCPCB (LCSC C14663),https://jlcpcb.com/partdetail/C14663,Assembled by JLCPCB
+Shipping JLCPCB to Colombia (Global Standard Direct Line),-,1,12.28,12.28,JLCPCB,-,Cheapest option as required by Forge
+Colombian import VAT on JLCPCB order (19%),-,1,7.03,7.03,DIAN,-,19% of PCB + assembly + shipping
+LiPo battery 402030 (3.7 V ~200 mAh with protection circuit),BT1,2,5.00,10.00,Local store (Colombia),https://listado.mercadolibre.com.co/bateria-lipo-402030,Wires soldered to J1 holes
+PLA filament for case (base + lid),-,1,10.00,10.00,Printing Legion / local,https://printlegion.hackclub.com/,Files in cad/
+Velcro strap 20 mm,-,2,4.00,8.00,Local store (Colombia),https://listado.mercadolibre.com.co/correa-velcro-20mm,Goes through the case tabs
+Subtotal,,,,130.65,,,
+Contingency (10%),,,,13.07,,,
+TOTAL,,,,143.72,,,For 2 units (left + right foot)
