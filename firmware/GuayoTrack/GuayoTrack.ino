@@ -11,6 +11,8 @@ BLEUart blueart;
 //Constantes
 const float A_LIMITE = 4.0;
 const float G_LIMITE = 300.0;
+const int INT16_MIN_V = -32768;
+const int INT16_MAX_V = 32767;
 const unsigned long MS_ESPERA = 150;
 const uint32_t TAM_PAGINA = 256;
 const uint32_t TAM_SECTOR = 4096;
@@ -90,12 +92,12 @@ void loop() {
     // Variables
     Muestra m;
     m.t = millis();
-    m.ax = ax * 2048;
-    m.ay = ay * 2048;
-    m.az = az * 2048;
-    m.gx = gx * 16.4;
-    m.gy = gy * 16.4;
-    m.gz = gz * 16.4;
+    m.ax = constrain(ax * 2048, INT16_MIN_V, INT16_MAX_V);
+    m.ay = constrain(ay * 2048, INT16_MIN_V, INT16_MAX_V);
+    m.az = constrain(az * 2048, INT16_MIN_V, INT16_MAX_V);
+    m.gx = constrain(gx * 16.4, INT16_MIN_V, INT16_MAX_V);
+    m.gy = constrain(gy * 16.4, INT16_MIN_V, INT16_MAX_V);
+    m.gz = constrain(gz * 16.4, INT16_MIN_V, INT16_MAX_V);
 
     // Bandeja
     bandeja[nBandeja] = m;
