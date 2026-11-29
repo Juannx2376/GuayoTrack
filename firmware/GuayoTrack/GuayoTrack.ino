@@ -1,15 +1,19 @@
 #include "LSM6DS3.h"
 #include "Wire.h"
 #include <Adafruit_SPIFlash.h>
+#include <bluefruit.h>
 
 LSM6DS3 myIMU(I2C_MODE, 0x6A);
 Adafruit_FlashTransport_SPI flashTransport(D7, SPI);
 Adafruit_SPIFlash flash(&flashTransport);
+BLEUart blueart;
 
 //Constantes
 const float A_LIMITE = 4.0;
 const float G_LIMITE = 300.0;
 const unsigned long MS_ESPERA = 150;
+const uint32_t TAM_PAGINA = 256;
+const uint32_t TAM_SECTOR = 4096;
 
 //Variables
 int toques = 0;
@@ -28,10 +32,15 @@ struct Muestra{
 
 };
 
+// Bandeja
+Muestra bandeja[16];
+int nBandeja = 0;
+uint32_t direccion = 0;
+
 void setup() {
     // put your setup code here, to run once:
     Serial.begin(115200);
-    while (!Serial);
+    while (!Serial && millis() < 3000);
     // Acelerometro
     myIMU.settings.accelRange = 16; // 16g
     myIMU.settings.accelSampleRate = 416; // 416 Lecturas por segundo
@@ -58,6 +67,14 @@ void setup() {
     Serial.println(pie);
     // CSV
     Serial.println("tiempo_ms,ax,ay,az,gx,gy,gz,toques,a_total,g_total"); // Preparacion para guardar los valores
+    // Bluetooth
+    Bluefruit.begin();
+    Bluefruit.setName("GuayoTrack");
+    blueart.begin();
+    Bluefruit.Advertising.addFlags(BLE_GAP_ADV_FLAGS_LE_ONLY_GENERAL_DISC_MODE);
+    Bluefruit.Advertising.addService(blueart);
+    Bluefruit.ScanResponse.addName();
+    Bluefruit.Advertising.start(0);
 }
 
 void loop() {
@@ -79,6 +96,21 @@ void loop() {
     m.gx = gx * 16.4;
     m.gy = gy * 16.4;
     m.gz = gz * 16.4;
+
+    // Bandeja
+    bandeja[nBandeja] = m;
+    nBandeja += 1;
+    if (nBandeja == 16){
+        if (direccion < flash.size()){
+            if (direccion % TAM_SECTOR == 0){
+                uint32_t numSector = direccion / TAM_SECTOR;
+                flash.eraseSector(numSector);
+            }
+            flash.writeBuffer(direccion,(uint8_t*)bandeja,TAM_PAGINA);
+            direccion += TAM_PAGINA;
+        }
+        nBandeja = 0;
+    }
 
     // Fuerza total del golpe
     float a_total = sqrt(ax*ax + ay*ay + az*az);
@@ -107,5 +139,20 @@ void loop() {
     if (millis() - ultimoToque > 50) {
         digitalWrite(D0, LOW);
     }
+
+    // Bluetooth
+    if (blueart.available() > 0){
+        char letra = blueart.read();
+        if (letra == 'R'){
+            uint32_t cantFichas = direccion / sizeof(Muestra) + nBandeja;
+            blueart.print("# pie=");
+            blueart.println(pie);
+            blueart.print("# toques=");
+            blueart.println(toques);
+            blueart.print("# muestras=");
+            blueart.println(cantFichas);
+        }
+    }
+
     delay(2);
 }
