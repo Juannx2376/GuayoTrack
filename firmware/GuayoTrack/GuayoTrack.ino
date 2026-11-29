@@ -16,6 +16,18 @@ int toques = 0;
 unsigned long ultimoToque;
 char pie = '?'; 
 
+//Fichas
+struct Muestra{
+    uint32_t t;
+    int16_t ax;
+    int16_t ay;
+    int16_t az;
+    int16_t gx;
+    int16_t gy;
+    int16_t gz;
+
+};
+
 void setup() {
     // put your setup code here, to run once:
     Serial.begin(115200);
@@ -57,6 +69,16 @@ void loop() {
     float gx = myIMU.readFloatGyroX();
     float gy = myIMU.readFloatGyroY();
     float gz = myIMU.readFloatGyroZ();
+
+    // Variables
+    Muestra m;
+    m.t = millis();
+    m.ax = ax * 2048;
+    m.ay = ay * 2048;
+    m.az = az * 2048;
+    m.gx = gx * 16.4;
+    m.gy = gy * 16.4;
+    m.gz = gz * 16.4;
 
     // Fuerza total del golpe
     float a_total = sqrt(ax*ax + ay*ay + az*az);
