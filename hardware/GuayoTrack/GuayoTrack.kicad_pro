@@ -567,7 +567,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "../../cad/GuayoTrack.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
