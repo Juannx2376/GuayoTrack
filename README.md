@@ -5,8 +5,6 @@ A DIY alternative to commercial trackers like PlayerMaker, built for Hack Club F
 
 > In Colombia, football boots are called *guayos* — hence the name.
 
-![PCB](docs/pcb.png)
-
 ## What it does (V1 goals)
 
 - Counts ball touches with the left and right foot
