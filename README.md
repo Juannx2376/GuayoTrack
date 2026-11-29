@@ -55,18 +55,18 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 
 ## Budget
 
-Estimated total for 2 units: **~USD 183**, including shipping, Colombian import tax (19% VAT) and a 10% buffer.
+Estimated total for 2 units: **~USD 144**, including shipping, Colombian import tax (19% VAT) and a 10% buffer.
 
 | Item | USD |
 | --- | --- |
 | 2× XIAO nRF52840 Sense Plus + shipping from the US | ~58.64 |
 | 5 PCBs + assembly of 2 boards (JLCPCB, real quote) | 24.70 |
-| DHL shipping to Colombia (real quote) | 42.22 |
-| Import VAT on the JLCPCB order | ~12.71 |
+| Shipping to Colombia, Global Standard (real quote) | 12.28
+| Import VAT on the JLCPCB order | ~7.03 |
 | 2 LiPo batteries, filament, 2 straps | ~28.00 |
-| 10% buffer | ~16.63 |
+| 10% buffer | ~13.07 |
 
-Full BOM in `/docs`.
+Full BOM with links: `/docs/BOM.csv`.
 
 ## AI disclosure
 
