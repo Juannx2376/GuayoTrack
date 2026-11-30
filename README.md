@@ -9,6 +9,7 @@ A DIY alternative to commercial trackers like PlayerMaker, built for Hack Club F
 ![3D](docs/3d.jpg)
 ![SCHEM](docs/schem.jpg)
 ![CASE](docs/open_case.jpg)
+![Case closed](docs/complete_case.jpg)
 
 ## What it does (V1 goals)
 
@@ -104,4 +105,4 @@ Made by Juan, from Colombia 🇨🇴, as part of [Hack Club Forge](https://forge
 
 ## License
 
-To be decided (checking Hack Club Forge rules before choosing).
+MIT
