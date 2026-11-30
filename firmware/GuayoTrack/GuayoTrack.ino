@@ -8,7 +8,7 @@ Adafruit_FlashTransport_SPI flashTransport(D7, SPI);
 Adafruit_SPIFlash flash(&flashTransport);
 BLEUart blueart;
 
-//Constantes
+// Constantes
 const float A_LIMITE = 4.0;
 const float G_LIMITE = 300.0;
 const int INT16_MIN_V = -32768;
@@ -17,12 +17,12 @@ const unsigned long MS_ESPERA = 150;
 const uint32_t TAM_PAGINA = 256;
 const uint32_t TAM_SECTOR = 4096;
 
-//Variables
+// Variables
 int toques = 0;
 unsigned long ultimoToque;
 char pie = '?'; 
 
-//Fichas
+// Fichas
 struct Muestra{
     uint32_t t;
     int16_t ax;
@@ -51,7 +51,7 @@ void setup() {
     myIMU.settings.gyroSampleRate = 416; // 416 Lecturas por segundo
     // LED
     pinMode(D0, OUTPUT);
-    //Call .begin() to configure the IMUs
+    // Call .begin() to configure the IMUs
     if (myIMU.begin() != 0) {
         Serial.println("Device error");
     } else {
@@ -154,7 +154,35 @@ void loop() {
             blueart.print("# muestras=");
             blueart.println(cantFichas);
         }
-    }
+        if (letra == 'D'){
+            Muestra lectura[16];
+            blueart.println("t,ax,ay,az,gx,gy,gz");
+            for(uint32_t pos = 0; pos < direccion; pos += TAM_PAGINA){
+                flash.readBuffer(pos,(uint8_t*)lectura,TAM_PAGINA);
+                for(int i = 0; i < 16; i += 1){
+                    blueart.print(lectura[i].t);        blueart.print(",");
+                    blueart.print(lectura[i].ax);       blueart.print(",");
+                    blueart.print(lectura[i].ay);       blueart.print(",");
+                    blueart.print(lectura[i].az);       blueart.print(",");
+                    blueart.print(lectura[i].gx);       blueart.print(",");
+                    blueart.print(lectura[i].gy);       blueart.print(",");
+                    blueart.println(lectura[i].gz);           
+
+
+                }
+            }
+            for (int i = 0; i < nBandeja; i += 1){
+                blueart.print(bandeja[i].t);        blueart.print(",");
+                blueart.print(bandeja[i].ax);       blueart.print(",");
+                blueart.print(bandeja[i].ay);       blueart.print(",");
+                blueart.print(bandeja[i].az);       blueart.print(",");
+                blueart.print(bandeja[i].gx);       blueart.print(",");
+                blueart.print(bandeja[i].gy);       blueart.print(",");
+                blueart.println(bandeja[i].gz);   
+            }  
+            blueart.println("#FIN");
+        }   
+    }   
 
     delay(2);
 }
