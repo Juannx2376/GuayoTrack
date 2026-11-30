@@ -97,7 +97,7 @@ Full BOM with links: `/docs/BOM.csv`.
 
 ## AI disclosure
 
-This project was made with help from AI (Claude) for planning, component and price research, writing the README/devlog drafts, and step-by-step guidance in KiCad and FreeCAD. The design decisions, CAD/PCB work and testing are mine.
+This project was made with help from AI (Claude) for planning, component and price research, writing README/devlog drafts, step-by-step guidance in KiCad and FreeCAD, and hints/code review while I wrote the firmware. The design decisions, CAD/PCB work, firmware code and testing are mine.
 
 ## Author
 
