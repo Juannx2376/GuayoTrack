@@ -36,15 +36,36 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 - **JST connector replaced with solder holes** to save ~5 mm of board width.
 - **Switch recess** in the case so the slide switch can be moved with a finger.
 
+## Firmware
+
+Written in Arduino (Seeed nRF52 core) — see `/firmware/GuayoTrack/GuayoTrack.ino`.
+
+- Reads the LSM6DS3 IMU at **416 Hz** (±16 g, ±2000 °/s)
+- Packs each sample into a 16-byte struct (`t, ax, ay, az, gx, gy, gz` as int16, clamped to avoid overflow on hard kicks)
+- Buffers 16 samples in RAM and writes them as 256-byte pages to the 16 MB SPI flash
+- Counts ball touches (acceleration + rotation threshold with a 150 ms cooldown) and blinks the LED on each one
+- Works without USB (only waits 3 s for the serial monitor)
+
+### Bluetooth commands
+
+The device advertises as **GuayoTrack** (Nordic UART service). Connect with nRF Connect or Bluefruit Connect and send:
+
+| Command | Response |
+| --- | --- |
+| `R` | Summary: `# pie=` (foot), `# toques=` (touches), `# muestras=` (stored samples) |
+| `D` | Raw data dump as CSV: header `t,ax,ay,az,gx,gy,gz`, one line per sample, ending with `#FIN` |
+
+Raw values are integers: divide accel by **2048** to get g, and gyro by **16.4** to get °/s.
+
 ## Roadmap
 
 - [x] Research and requirements
 - [x] Schematic and PCB layout in KiCad (DRC clean)
 - [x] Case design in FreeCAD
 - [x] Manufacturing files (Gerbers, BOM, CPL) and JLCPCB quote
+- [x] Firmware: IMU logging to flash + touch detection
 - [ ] Forge project review and funding
 - [ ] Order parts, solder the XIAO and battery
-- [ ] Firmware: IMU logging to flash + touch detection
 - [ ] Touch / sprint detection algorithm (Python, from recorded data)
 - [ ] Field tests and tuning
 
@@ -53,7 +74,7 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 ```
 /hardware   KiCad project (schematic, PCB, production files)
 /cad        FreeCAD case + STEP/STL files
-/firmware   Device code (coming soon)
+/firmware   Device code 
 /data       Recorded sensor sessions (coming soon)
 /docs       Schematic PDF, renders, budget, devlogs
 ```
@@ -66,7 +87,7 @@ Estimated total for 2 units: **~USD 144**, including shipping, Colombian import 
 | --- | --- |
 | 2× XIAO nRF52840 Sense Plus + shipping from the US | ~58.64 |
 | 5 PCBs + assembly of 2 boards (JLCPCB, real quote) | 24.70 |
-| Shipping to Colombia, Global Standard (real quote) | 12.28
+| Shipping to Colombia, Global Standard (real quote) | 12.28 |
 | Import VAT on the JLCPCB order | ~7.03 |
 | 2 LiPo batteries, filament, 2 straps | ~28.00 |
 | 10% buffer | ~13.07 |
