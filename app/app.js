@@ -1,6 +1,7 @@
 //Variables
 let rx;
 let tx;
+let datos = "";
 
 //Botones
 const btnConectar = document.getElementById("btnConectar");
@@ -17,9 +18,23 @@ function escribir(texto){
     log.textContent += texto + "\n";
 }
 
+function guardarCSV() {
+    const archivo = new Blob([datos.replace("#FIN", "")], { type: "text/csv"});
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(archivo);
+    link.download = "guayotrack.csv";
+    link.click();
+}
+
 function recibir(evento){
     const texto = new TextDecoder().decode(evento.target.value);
     log.textContent += texto;
+    datos += texto;
+    if (datos.includes("#FIN")){
+        escribir("Descarga completa");
+        guardarCSV();
+        datos = "";
+    }
 }
 
 async function conectar(){ 
@@ -49,6 +64,7 @@ async function descargar(){
         return;
     }
     escribir("Descargando datos (D)...");
+    datos = "";
     await rx.writeValue(new TextEncoder().encode("D"));
 }
 
