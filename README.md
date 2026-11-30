@@ -58,6 +58,10 @@ The device advertises as **GuayoTrack** (Nordic UART service). Connect with nRF 
 
 Raw values are integers: divide accel by **2048** to get g, and gyro by **16.4** to get °/s.
 
+### Web app
+
+Open **[the GuayoTrack web app](https://juannx2376.github.io/GuayoTrack/app/)** in Chrome (desktop or Android) to connect, get the summary (`R`) and download the raw data as a CSV file (`D`). Code in `/app`.
+
 ## Roadmap
 
 - [x] Research and requirements
@@ -78,6 +82,7 @@ Raw values are integers: divide accel by **2048** to get g, and gyro by **16.4**
 /firmware   Device code 
 /data       Recorded sensor sessions (coming soon)
 /docs       Schematic PDF, renders, budget, devlogs
+/app        Web Bluetooth app (HTLM + JS)
 ```
 
 ## Budget
