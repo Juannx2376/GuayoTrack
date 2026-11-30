@@ -34,12 +34,22 @@ async function conectar(){
     escribir("Conectado a GuayoTrack");
 }
 
-function resumen(){ 
+async function resumen(){ 
+    if (!rx){
+        escribir("Primero conectate");
+        return;
+    }
     escribir("Pidiendo resumen (R)...");
+    await rx.writeValue(new TextEncoder().encode("R"));
 }
 
-function descargar(){ 
+async function descargar(){ 
+    if (!rx){
+        escribir("Primero conectate");
+        return;
+    }
     escribir("Descargando datos (D)...");
+    await rx.writeValue(new TextEncoder().encode("D"));
 }
 
 btnConectar.addEventListener("click", conectar);
