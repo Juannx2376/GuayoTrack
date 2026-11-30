@@ -1,14 +1,30 @@
+//Variables
+let rx;
+let tx;
+
+//Botones
 const btnConectar = document.getElementById("btnConectar");
 const btnResumen = document.getElementById("btnResumen");
 const btnDescargar = document.getElementById("btnDescargar");
 const log = document.getElementById("log");
 
+//Bluetooth
+const UART_SERVICIO = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
+const UART_RX       = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
+const UART_TX       = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
+
 function escribir(texto){
     log.textContent += texto + "\n";
 }
 
-function conectar(){ 
+async function conectar(){ 
     escribir("Conectando...");
+    const dispositivo = await navigator.bluetooth.requestDevice({ filters: [{ name: "GuayoTrack" }], optionalServices: [UART_SERVICIO] });
+    const servidor = await dispositivo.gatt.connect();
+    const servicio = await servidor.getPrimaryService(UART_SERVICIO);
+    rx = await servicio.getCharacteristic(UART_RX);
+    tx = await servicio.getCharacteristic(UART_TX);
+    escribir("Conectado a GuayoTrack");
 }
 
 function resumen(){ 
@@ -20,7 +36,5 @@ function descargar(){
 }
 
 btnConectar.addEventListener("click", conectar);
-
 btnResumen.addEventListener("click", resumen);
-
 btnDescargar.addEventListener("click", descargar);
