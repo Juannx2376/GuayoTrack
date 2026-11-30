@@ -17,6 +17,11 @@ function escribir(texto){
     log.textContent += texto + "\n";
 }
 
+function recibir(evento){
+    const texto = new TextDecoder().decode(evento.target.value);
+    log.textContent += texto;
+}
+
 async function conectar(){ 
     escribir("Conectando...");
     const dispositivo = await navigator.bluetooth.requestDevice({ filters: [{ name: "GuayoTrack" }], optionalServices: [UART_SERVICIO] });
@@ -24,6 +29,8 @@ async function conectar(){
     const servicio = await servidor.getPrimaryService(UART_SERVICIO);
     rx = await servicio.getCharacteristic(UART_RX);
     tx = await servicio.getCharacteristic(UART_TX);
+    await tx.startNotifications();
+    tx.addEventListener("characteristicvaluechanged", recibir);
     escribir("Conectado a GuayoTrack");
 }
 
