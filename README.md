@@ -47,6 +47,8 @@ Written in Arduino (Seeed nRF52 core) — see `/firmware/GuayoTrack/GuayoTrack.i
 - Counts ball touches (acceleration + rotation threshold with a 150 ms cooldown) and blinks the LED on each one
 - Works without USB (only waits 3 s for the serial monitor)
 
+> Code variables and comments are in Spanish (I'm from Colombia 🇨🇴). Quick glossary: *muestra* = sample, *bandeja* = RAM buffer, *toques* = touches, *pie* = foot, *direccion* = flash address, *datos* = data, *conectar / resumen / descargar* = connect / summary / download.
+
 ### Bluetooth commands
 
 The device advertises as **GuayoTrack** (Nordic UART service). Connect with nRF Connect or Bluefruit Connect and send:
