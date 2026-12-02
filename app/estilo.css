@@ -1,5 +1,39 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
+/*IDs*/
+
+#carta {
+    grid-area: carta;
+    background-color: #111a35;
+    padding: 10px;
+    border: 2px solid #00E676;
+    border-radius: 10px;
+}
+
+#botones {
+    grid-area: botones;
+    background-color: #111a35;
+    padding: 10px;
+    border: 2px solid #00E676;
+    border-radius: 10px;
+}
+
+#asistente {
+    grid-area: asistente;
+    background-color: #111a35;
+    padding: 10px;
+    border: 2px solid #00E676;
+    border-radius: 10px;
+}
+
+#registro {
+    grid-area: registro;
+    background-color: #111a35;
+    padding: 10px;
+    border: 2px solid #00E676;
+    border-radius: 10px;
+}
+
 #inicio {
     display: flex;
     flex-direction: column;
@@ -8,8 +42,20 @@
     margin-top: 80px;
 }
 
+
+#panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+    "botones    botones"
+    "carta      asistente"
+    "registro   asistente";
+}
+
+/*CLASES*/
+
 .oculto {
-   display: none; 
+   display: none !important; 
 }
 
 .boton-github img {
@@ -54,6 +100,8 @@
   background-color: #444d56;
   transform: translateY(-2px);
 }
+
+/*CONFIGURACIONES GLOBALES*/
 
 body {
     background-color: #0B132B;
