@@ -14,6 +14,11 @@ const UART_SERVICIO = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
 const UART_RX       = "6e400002-b5a3-f393-e0a9-e50e24dcca9e";
 const UART_TX       = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
 
+//Panel e Inicio
+const inicio = document.getElementById("inicio");
+const panel = document.getElementById("panel");
+
+
 function escribir(texto){
     log.textContent += texto + "\n";
 }
@@ -47,6 +52,8 @@ async function conectar(){
     await tx.startNotifications();
     tx.addEventListener("characteristicvaluechanged", recibir);
     escribir("Conectado a GuayoTrack");
+    inicio.classList.add("oculto");
+    panel.classList.remove("oculto");
 }
 
 async function resumen(){ 

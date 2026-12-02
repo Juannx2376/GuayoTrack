@@ -2,14 +2,36 @@
 <html>
     <head>
         <meta charset="utf-8">
+        <link rel="stylesheet" href="estilo.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>GuayoTrack</title>
     </head>
     <body>
-        <h1>GuayoTrack⚽</h1>
-        <button id="btnConectar">Conectar</button>
-        <button id="btnResumen">Resumen</button>
-        <button id="btnDescargar">Descargar</button>
-        <pre id="log"></pre>
+        <div id="inicio">
+            <h1 class="bebas-neue-regular">GuayoTrack⚽</h1>
+            <button id="btnConectar">Conectar</button>
+            <a href="https://github.com/Juannx2376/GuayoTrack" class="boton-github">
+                <img src="github.svg" alt="GitHub" width="24">
+                <span>My Github</span>
+            </a>
+        </div>
+        <div id="panel" class="oculto">
+            <div id="botones">
+                <button id="btnResumen">Resumen</button>
+                <button id="btnDescargar">Descargar</button>
+            </div>
+            <div id="carta">
+                <h2>Carta del jugador</h2>
+            </div>
+            <div id="asistente">
+                <h2>Asistente de IA</h2>
+            </div>
+            <div id="registro">
+                <h2>Registros</h2>
+                <pre id="log"></pre>
+            </div>
+        </div>
         <script src="app.js"></script>
     </body>
 </html>
+
