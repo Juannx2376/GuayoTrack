@@ -9,24 +9,67 @@
     <body>
         <div id="inicio">
             <h1 class="bebas-neue-regular">GuayoTrack⚽</h1>
-            <button id="btnConectar">Conectar</button>
+            <button id="btnConectar" class="button">Conectar</button>
             <a href="https://github.com/Juannx2376/GuayoTrack" class="boton-github">
                 <img src="github.svg" alt="GitHub" width="24">
                 <span>My Github</span>
             </a>
         </div>
         <div id="panel" class="oculto">
-            <div id="botones">
-                <button id="btnResumen">Resumen</button>
-                <button id="btnDescargar">Descargar</button>
+            <div id="barra">
+                <div class="marca">
+                    <span class="logo">GuayoTrack⚽</span>
+                    <span id="estado"><span class="punto"></span>Conectado</span>
+                </div>
+                <div id="botones">
+                    <button id="btnResumen" class="button-panel">Resumen</button>
+                    <button id="btnDescargar" class="button-panel">Descargar</button>
+                </div>
             </div>
-            <div id="carta">
+            <div id="carta" class="caja">
                 <h2>Carta del jugador</h2>
+                <div class="tarjeta">
+                    <div class="tarjeta-arriba">
+                        <div>
+                            <div id="rating"></div>
+                            <div id="posicion"></div>
+                        </div>
+                        <span class="bandera"></span>
+                    </div>
+                    <div class="tarjeta-icono"></div>
+                    <div id="nombre"></div>
+                    <div class="stats">
+                        <div class="stat">
+                            <span id="vel"></span>
+                            <span>VEL</span>
+                        </div>
+                        <div class="stat">
+                            <span id="toq"></span>
+                            <span>TOQ</span>
+                        </div>
+                        <div class="stat">
+                            <span id="pot"></span>
+                            <span>POT</span>
+                        </div>
+                        <div class="stat">
+                            <span id="reg"></span>
+                            <span>REG</span>
+                        </div>
+                        <div class="stat">
+                            <span id="pie"></span>
+                            <span>PIE</span>
+                        </div>
+                        <div class="stat">
+                            <span id="res"></span>
+                            <span>RES</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div id="asistente">
+            <div id="asistente" class="caja">
                 <h2>Asistente de IA</h2>
             </div>
-            <div id="registro">
+            <div id="registro" class="caja">
                 <h2>Registros</h2>
                 <pre id="log"></pre>
             </div>
