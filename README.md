@@ -104,8 +104,15 @@ Full BOM with links: `/docs/BOM.csv`.
 
 ## AI disclosure
 
-This project was made with help from AI (Claude) for planning, component and price research, writing README/devlog drafts, step-by-step guidance in KiCad and FreeCAD, and hints/code review while I wrote the firmware. The design decisions, CAD/PCB work, firmware code and testing are mine.
+This project was made with help from AI (Claude) for:
+- planning, component and price research
+- step-by-step guidance in KiCad and FreeCAD
+- hints and code review while I wrote the firmware and the web app (I wrote the code myself)
+- drafting the README and devlogs (based on my notes, in English)
 
+I also used an AI-generated tutorial for some CSS effects in the web app (the button shine/hover effect and the GitHub button style).
+
+The design decisions, CAD/PCB work, firmware code, web app code and testing are mine.
 ## Author
 
 Made by Juan, from Colombia 🇨🇴, as part of [Hack Club Forge](https://forge.hackclub.com).
