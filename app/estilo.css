@@ -21,7 +21,7 @@
     margin-bottom: 10px;
 }
 
-#posicion	{
+#posicion {
     font-family: "Bebas Neue"; 
     font-size: 20px;
 }
@@ -99,7 +99,8 @@
 }
 
 .stat {
-    font-family: "Bebas Neue"; font-size: 20px;
+    font-family: "Bebas Neue"; 
+    font-size: 20px;
 }
 
 .tarjeta-icono {
