@@ -28,6 +28,18 @@ function mostrarCarta(stats) {
     document.getElementById("reg").textContent = stats.reg;
     document.getElementById("pie").textContent = stats.pie;
     document.getElementById("res").textContent = stats.res;
+
+    const tarjeta = document.getElementById("tarjeta");
+
+    tarjeta.classList.remove("bronce", "plata", "oro");
+
+    if (stats.rating >= 75) {
+        tarjeta.classList.add("oro");
+    } else if (stats.rating >= 65) {
+        tarjeta.classList.add("plata");
+    } else {
+        tarjeta.classList.add("bronce");
+    }
 }
 
 function leerCSV(texto) {
@@ -168,11 +180,6 @@ const prueba = {
     vel: 99, toq: 67, reg: 67, pot: 1, pie: 1, res: 99
 };
 
-mostrarCarta(prueba);
-
 const csvPrueba = "t,ax,ay,az,gx,gy,gz\n1000,2048,0,0,0,0,0\n1002,8192,4096,0,6560,0,0\n";
-console.log(leerCSV(csvPrueba));
-
-console.log(calcularStats(leerCSV(csvPrueba)));
 
 mostrarCarta(aCarta(calcularStats(leerCSV(csvPrueba))));

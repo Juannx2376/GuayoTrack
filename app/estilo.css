@@ -92,6 +92,24 @@
 
 /*CLASES*/
 
+.bronce {
+    background: linear-gradient(160deg, #e3a76f, #b0703c, #6e3f1c);
+    color: #2a1505;
+    box-shadow: 0 0 30px rgba(205, 127, 50, 0.3);
+}
+
+.plata {
+    background: linear-gradient(160deg, #f1f3f5, #b8bec4, #7c848c);
+    color: #1c2126;
+    box-shadow: 0 0 30px rgba(200, 210, 220, 0.3);
+}
+
+.oro {
+    background: linear-gradient(160deg, #f9e27d, #c9a227, #8a6d12);
+    color: #2b1f00;
+    box-shadow: 0 0 30px rgba(249, 226, 125, 0.3);
+}
+
 .stats {
     display: grid; 
     grid-template-columns: 1fr 1fr; 
