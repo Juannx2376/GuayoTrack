@@ -11,9 +11,33 @@ A DIY alternative to commercial trackers like PlayerMaker, built for Hack Club F
 ![CASE](docs/open_case.jpg)
 ![Case closed](docs/complete_case.jpg)
 
+## Why I built it
+
+### How it started
+
+I was scrolling on Instagram and I saw a man selling a sensor named "PlayerMaker", he said it helps you see your stats and helps you improve, so I was interested and I went to the website where they sell it.
+
+### The problem
+
+So, when I opened the website I saw the price ~149€ on offer (200€ normal): in Colombia it is half a million pesos, it's a very big price for most people, besides you have to pay a subscription after a year since you bought it (monthly or yearly), which costs almost the same as the sensor, I was confused because you're not paying for a product, but a service.
+
+### Why I did it
+
+I preferred to do it myself rather than pay that price, it's a big challenge and I did it during my school holidays, I have a friend who plays soccer and he will help me with the algorithms to detect plays and more.
+
+### The Goal
+
+I want to prove to myself that I can do the project and I don't have to take the easy way out, in the future I want to sell it to soccer academies to help improve the young players.
+
 ## What it does (V1 goals)
 
 - Counts ball touches with the left and right foot
+- Saves ~40 mins of data 
+- Downloads the data via Bluetooth
+- Creates a card with your stats (BETA)
+
+### Planned for V2
+
 - Detects sprints and estimates top speed
 - Estimates distance covered and active playing time
 - Stores a full match on the device's flash memory and downloads it over USB / Bluetooth
@@ -64,6 +88,15 @@ Raw values are integers: divide accel by **2048** to get g, and gyro by **16.4**
 
 Open **[the GuayoTrack web app](https://juannx2376.github.io/GuayoTrack/app/)** in Chrome (desktop or Android) to connect, get the summary (`R`) and download the raw data as a CSV file (`D`). Code in `/app`.
 
+## Flashing the firmware
+
+1. Install Arduino IDE 2.
+2. Add the Seeed boards: (Preferences -> Additional URLs -> https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json)
+3. Install the board package: (Board Manager -> Seeed nRF52 Boards)
+4. Install the libraries: (Libraries -> LSM6DS3 and Adafruit_SPIFlash)
+5. Select the board: Seeed XIAO nRF52840 Sense
+6. Open `firmware/GuayoTrack/GuayoTrack.ino` and click Upload.
+
 ## Roadmap
 
 - [x] Research and requirements
@@ -84,7 +117,7 @@ Open **[the GuayoTrack web app](https://juannx2376.github.io/GuayoTrack/app/)** 
 /firmware   Device code 
 /data       Recorded sensor sessions (coming soon)
 /docs       Schematic PDF, renders, budget, devlogs
-/app        Web Bluetooth app (HTLM + JS)
+/app        Web Bluetooth app (HTML + JS)
 ```
 
 ## Budget
@@ -102,17 +135,29 @@ Estimated total for 2 units: **~USD 144**, including shipping, Colombian import 
 
 Full BOM with links: `/docs/BOM.csv`.
 
+## What I learned
+
+This was my first hardware project, so almost everything was new for me:
+
+- **KiCad:** I created my first PCB, my first schematic, I had to install the 3D model libraries and the XIAO libraries manually.
+- **FreeCAD:** I created the 3D models for the case of the GuayoTrack, I learned to use boolean operations and I had to make supports inside the box to fit the PCB properly.
+- **Arduino IDE + C++:** I learned the principles of C++ and how to use and create objects, how to connect Bluetooth and how to make for loops.
+- **HTML/CSS/JS:** I made my first website, I integrated the Bluetooth, I learned how to use async/await, grids, animations and formulas for the card statistics.
+- **Git/GitHub:** Commits, push, GitHub Pages.
+- **As a person:** I learned to be resilient in solving mistakes, to stay calm, and to do things step by step.
+
 ## AI disclosure
 
 This project was made with help from AI (Claude) for:
 - planning, component and price research
 - step-by-step guidance in KiCad and FreeCAD
 - hints and code review while I wrote the firmware and the web app (I wrote the code myself)
-- drafting the README and devlogs (based on my notes, in English)
+- the first versions of the README were written by AI, but I rewrote them in my own words and I'm still rewriting the technical sections. 
 
 I also used an AI-generated tutorial for some CSS effects in the web app (the button shine/hover effect and the GitHub button style).
 
 The design decisions, CAD/PCB work, firmware code, web app code and testing are mine.
+
 ## Author
 
 Made by Juan, from Colombia 🇨🇴, as part of [Hack Club Forge](https://forge.hackclub.com).
