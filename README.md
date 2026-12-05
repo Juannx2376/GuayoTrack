@@ -48,10 +48,10 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 
 | Part | Role |
 | --- | --- |
-| Seeed XIAO nRF52840 **Sense Plus** | Brain: Bluetooth LE, 6-axis IMU, LiPo charging, USB-C. The Plus version exposes the battery pads as SMD pads, so the carrier PCB can connect the battery directly |
-| Custom carrier PCB (KiCad, 25 × 33.5 mm, 2 layers) | 16 MB SPI flash (W25Q128) for match logging, power switch, status LED, battery solder holes |
-| LiPo 402030 (3.7 V, ~200 mAh, with protection circuit) | Power for many matches on one charge |
-| 3D-printed case (FreeCAD) + 20 mm velcro strap | ~29 × 38 × 15 mm capsule with openings for USB-C, LED and switch |
+| Seeed XIAO nRF52840 **Sense Plus** | It's the Brain. It has a motion sensor (accelerometer and gyroscope), Bluetooth, USB-C and charges the battery. I chose the Plus version because it has the battery pads underneath, so I can connect the battery directly |
+| Custom carrier PCB (KiCad, 25 × 33.5 mm, 2 layers) | I designed it, 16 MB SPI flash (W25Q128) for logging all the data, power switch, status LED, battery solder holes |
+| LiPo 402030 (3.7 V, ~200 mAh, with protection circuit) | It powers the device and it has a protection circuit to make it safer |
+| 3D-printed case (FreeCAD) + 20 mm velcro strap | I designed it in FreeCAD. It protects everything and it has holes for the USB-C, the LED and the switch, the strap holds it to ankle |
 
 ## Assembly
 
@@ -63,7 +63,7 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 
 4. Battery: First of all, set the switch to OFF when you are about to solder, and don't let the battery wires touch each other, then ensure the polarity is correct (red = + / black = -); reversing it could damage the XIAO. Then solder the battery to the holes for J1.
 
-5. Upload the firmware: connect XIAO via USB-C and follow the "Flashing the firmware" section.
+5. Upload the firmware: connect the XIAO via USB-C and follow the "Flashing the firmware" section.
 
 6. Test before closing: Open the Serial Monitor, and you have to see a "Device OK!" and a "Flash OK", and if you hit the sensor, the LED has to blink.
 
@@ -75,8 +75,8 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 
 ## Design notes
 
-- **Antenna keep-out:** no copper pour under the XIAO's chip antenna to keep Bluetooth range.
-- **Flash signals routed on the bottom layer** under the XIAO, with no vias under the module.
+- **Antenna:** no copper under the XIAO's chip antenna to keep Bluetooth range.
+- **Flash signals routed on the bottom layer under the XIAO:** under the XIAO, with no vias under the module.
 - **Battery pads 28/29 are plated through-holes**, so the XIAO can be hand-soldered with a normal iron (no hot plate needed).
 - **JST connector replaced with solder holes** to save ~5 mm of board width.
 - **Switch recess** in the case so the slide switch can be moved with a finger.
@@ -85,7 +85,7 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 
 Written in Arduino (Seeed nRF52 core) — see `/firmware/GuayoTrack/GuayoTrack.ino`.
 
-- Reads the LSM6DS3 IMU at **416 Hz** (±16 g, ±2000 °/s)
+- Reads the LSM6DS3 IMU 416 times per second (±16 g, ±2000 °/s)
 - Packs each sample into a 16-byte struct (`t, ax, ay, az, gx, gy, gz` as int16, clamped to avoid overflow on hard kicks)
 - Buffers 16 samples in RAM and writes them as 256-byte pages to the 16 MB SPI flash
 - Counts ball touches (acceleration + rotation threshold with a 150 ms cooldown) and blinks the LED on each one
