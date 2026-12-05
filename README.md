@@ -53,6 +53,26 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 | LiPo 402030 (3.7 V, ~200 mAh, with protection circuit) | Power for many matches on one charge |
 | 3D-printed case (FreeCAD) + 20 mm velcro strap | ~29 × 38 × 15 mm capsule with openings for USB-C, LED and switch |
 
+## Assembly
+
+1. PCB: JLCPCB already comes with the small parts soldered on.
+
+2. XIAO: You need to apply some solder to a corner pad on the PCB, then, align the XIAO and solder that corner first, so that it doesn't move, and you check that it's straight, then you solder the opposite corner, and afterwards the rest of the pads.
+
+3. Battery pads: Unlike the other pads, these are through-holes; they are soldered from the underside of the board by feeding solder into the hole until it reaches the XIAO's pad.
+
+4. Battery: First of all, set the switch to OFF when you are about to solder, and don't let the battery wires touch each other, then ensure the polarity is correct (red = + / black = -); reversing it could damage the XIAO. Then solder the battery to the holes for J1.
+
+5. Upload the firmware: connect XIAO via USB-C and follow the "Flashing the firmware" section.
+
+6. Test before closing: Open the Serial Monitor, and you have to see a "Device OK!" and a "Flash OK", and if you hit the sensor, the LED has to blink.
+
+7. Case: you have to print the case, the base and lid are in `/cad`.
+
+8. Put everything in: you have to put the battery in the battery pocket at the bottom, the PCB leans on the step and you close the top until it snaps closed with the clips. 
+
+9. Put it on: thread the velcro strap through the slots on the case and secure it on the outside of the ankle, above the heel.
+
 ## Design notes
 
 - **Antenna keep-out:** no copper pour under the XIAO's chip antenna to keep Bluetooth range.
@@ -93,7 +113,7 @@ Open **[the GuayoTrack web app](https://juannx2376.github.io/GuayoTrack/app/)** 
 1. Install Arduino IDE 2.
 2. Add the Seeed boards: (Preferences -> Additional URLs -> https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json)
 3. Install the board package: (Board Manager -> Seeed nRF52 Boards)
-4. Install the libraries: (Libraries -> LSM6DS3 and Adafruit_SPIFlash)
+4. Install the libraries: (Libraries -> Seeed Arduino LSM6DS3 and Adafruit_SPIFlash)
 5. Select the board: Seeed XIAO nRF52840 Sense
 6. Open `firmware/GuayoTrack/GuayoTrack.ino` and click Upload.
 
@@ -152,7 +172,7 @@ This project was made with help from AI (Claude) for:
 - planning, component and price research
 - step-by-step guidance in KiCad and FreeCAD
 - hints and code review while I wrote the firmware and the web app (I wrote the code myself)
-- the first versions of the README were written by AI, but I rewrote them in my own words and I'm still rewriting the technical sections. 
+- the first versions of the README were written by AI, but I rewrote them in my own words and I'm still rewriting the technical sections. Some devlogs were also drafted by AI.
 
 I also used an AI-generated tutorial for some CSS effects in the web app (the button shine/hover effect and the GitHub button style).
 
