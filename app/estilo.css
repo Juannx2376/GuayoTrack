@@ -92,6 +92,21 @@
 
 /*CLASES*/
 
+.beta {
+    font-size: 12px;
+    background: rgba(255, 200, 0, 0.15);
+    color: #f9e27d;
+    padding: 2px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+}
+
+.pronto {
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    margin-top: 40px;
+}
+
 .bronce {
     background: linear-gradient(160deg, #e3a76f, #b0703c, #6e3f1c);
     color: #2a1505;

@@ -175,11 +175,6 @@ btnConectar.addEventListener("click", conectar);
 btnResumen.addEventListener("click", resumen);
 btnDescargar.addEventListener("click", descargar);
 
-const prueba = {
-    rating: 87, posicion: "DEL", nombre: "JUAN",
-    vel: 99, toq: 67, reg: 67, pot: 1, pie: 1, res: 99
-};
-
 const csvPrueba = "t,ax,ay,az,gx,gy,gz\n1000,2048,0,0,0,0,0\n1002,8192,4096,0,6560,0,0\n";
 
 mostrarCarta(aCarta(calcularStats(leerCSV(csvPrueba))));
