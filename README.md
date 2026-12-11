@@ -5,11 +5,13 @@ A DIY alternative to commercial trackers like PlayerMaker, built for Hack Club F
 
 > In Colombia, football boots are called *guayos* — hence the name.
 
-![PCB](docs/pcb.jpg)
-![3D](docs/3d.jpg)
-![SCHEM](docs/schem.jpg)
-![CASE](docs/open_case.jpg)
-![Case closed](docs/complete_case.jpg)
+![PCB layout in KiCad](docs/pcb.jpg)
+![3D render of the PCB](docs/3d.jpg)
+![Schematic](docs/schem.jpg)
+![Case render, open (PCB + battery inside)](docs/open_case.jpg)
+![Case render, closed](docs/complete_case.jpg)
+
+> Build photos coming soon: I'll add them after I assemble the first unit.
 
 ## Why I built it
 
