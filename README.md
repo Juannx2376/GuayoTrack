@@ -44,7 +44,7 @@ I want to prove to myself that I can do the project and I don't have to take the
 
 ## How it works
 
-Each player wears two units, one per ankle, mounted on the outside of the boot above the heel. Each unit has:
+Each player wears two units (for V1 I'm building one), one per ankle, mounted on the outside of the boot above the heel. Each unit has:
 
 | Part | Role |
 | --- | --- |
@@ -76,7 +76,7 @@ Each player wears two units, one per ankle, mounted on the outside of the boot a
 ## Design notes
 
 - **Antenna:** no copper under the XIAO's chip antenna to keep Bluetooth range.
-- **Flash signals routed on the bottom layer under the XIAO:** under the XIAO, with no vias under the module.
+- **Flash signals:** routed on the bottom layer under the XIAO, with no vias under the module.
 - **Battery pads 28/29 are plated through-holes**, so the XIAO can be hand-soldered with a normal iron (no hot plate needed).
 - **JST connector replaced with solder holes** to save ~5 mm of board width.
 - **Switch recess** in the case so the slide switch can be moved with a finger.
@@ -142,16 +142,15 @@ Open **[the GuayoTrack web app](https://juannx2376.github.io/GuayoTrack/app/)** 
 
 ## Budget
 
-Estimated total for 2 units: **~USD 144**, including shipping, Colombian import tax (19% VAT) and a 10% buffer.
+For V1 I'm building **one unit** first, to test it and collect real data. Estimated total: **~USD 105**, including shipping and Colombian import tax (19% VAT).
 
 | Item | USD |
 | --- | --- |
-| 2× XIAO nRF52840 Sense Plus + shipping from the US | ~58.64 |
-| 5 PCBs + assembly of 2 boards (JLCPCB, real quote) | 24.70 |
+| 1× XIAO nRF52840 Sense Plus + shipping from the US | ~41.82 |
+| 5 PCBs + assembly of 2 boards (JLCPCB, real quote; the 2nd board is a spare) | 24.70 |
 | Shipping to Colombia, Global Standard (real quote) | 12.28 |
 | Import VAT on the JLCPCB order | ~7.03 |
-| 2 LiPo batteries, filament, 2 straps | ~28.00 |
-| 10% buffer | ~13.07 |
+| 1 LiPo battery, filament, 1 strap | ~19.00 |
 
 Full BOM with links: `/docs/BOM.csv`.
 
